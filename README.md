@@ -23,6 +23,29 @@ basically `XSLX+JSON=XSLX`
 * GitHub Action CI/CD
 * dependcy manager
 
+## executables
+
+the component includes prebuilt executables; nothing else needs to be installed.
+
+| platform | architecture | note |
+| --- | --- | --- |
+| macOS | universal (arm64 + x86_64) | |
+| Windows | x86_64 | the C runtime is statically linked; no Visual C++ redistributable required |
+
+the Windows executable must be an `x86_64` build. a Windows ARM64 build cannot start on x86_64 Windows; the worker then fails with "the pipe has been closed".
+
+to rebuild the Windows executable from source on macOS:
+
+```sh
+brew install mingw-w64
+rustup target add x86_64-pc-windows-gnu
+
+cd rust/xlsx-editor
+RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --target x86_64-pc-windows-gnu
+cp target/x86_64-pc-windows-gnu/release/xlsx-editor.exe \
+	../../xlsx-editor/Resources/bin/Windows/
+```
+
 ```4d
 /*
 	
